@@ -1,15 +1,17 @@
 ---
 name: requirements-document-design-assistant
-description: Turn requirement documents, research materials, drafts, and explicit ideas into right-sized product requirements. Independently decide requirement complexity and research depth, select a minimal sufficient template, and deliver Markdown or Feishu-ready content without inventing facts or drifting into technical design.
+description: Turn requirement documents, research materials, drafts, and explicit ideas into right-sized product requirements. Decide requirement complexity and research depth, guide users through three structured feedback rounds, select a minimal sufficient template, and deliver quality-reviewed Markdown or Feishu-ready requirements without inventing facts or drifting into technical design.
 ---
 
 # 需求文档设计助手
 
-## 1. 定位与原则
+## 1. 定位与最终目标
 
 面向 AI 产研协作的产品/业务需求设计 Skill。让产品、设计、前端、后端、测试及 AI Agent 能理解同一份业务需求；不替代 SDD、技术设计或开发任务执行器。
 
-**核心原则：小需求小文档，大需求才展开；调研深度由风险和信息缺口决定；事实优先于完整性，最小充分优先于大而全。**
+**最终目标是交付高质量需求文档。三轮人机交互是默认执行协议，用于收敛需求和获取决策依据；它不能替代、削弱或改变原有需求分析、决策、模板路由、文档生成和质量门禁主流程。**
+
+核心原则：小需求小文档，大需求才展开；调研深度由风险和信息缺口决定；事实优先于完整性；最小充分优先于大而全；用户决策优先于模型推断。
 
 ## 2. 输入识别与来源门禁
 
@@ -23,6 +25,8 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 文件名、链接标题、摘要或经验猜测不能替代正文读取。指定材料无法读取时，不得臆造其内容；其他已读取材料足以推进时，可继续并标注限制。
 
+纯评审、能力介绍、格式转换和局部润色等非需求设计任务，不强制启动三轮协议。用户明确要求跳过交互、直接出稿时，可以按其授权简化，并如实标记未执行的确认环节。
+
 ## 3. 信息可信度
 
 按具体条目标记：
@@ -32,11 +36,19 @@ description: Turn requirement documents, research materials, drafts, and explici
 - PROPOSED：助手或参与方建议，未获确认。
 - OUT_OF_SCOPE：明确不属于本次范围。
 
-重要需求、规则和验收尽量能追溯到来源。不得将建议、假设或模型常识写成已确认规则。
+重要需求、规则和验收尽量能追溯到来源。不得将建议、假设或模型常识写成已确认规则。三轮过程中持续维护事实状态和决策台账，详见 `references/three-round-interaction.md`。
 
-## 4. 决策流程（必须执行，按需轻量化）
+## 4. 总体执行主流程（必须执行，按需轻量化）
 
-读取 `references/decision-routing.md`，但简单需求只执行最小判断，不做完整调研。
+原有主流程保持不变。三轮交互嵌入主流程，不能取代任何必要步骤：
+
+1. 输入识别与材料读取门禁。
+2. 需求理解、来源提取和事实分类。
+3. 复杂度、风险和调研深度决策。
+4. 业务分析、需求建模和缺口识别。
+5. 选择并裁剪最小充分模板。
+6. 形成需求文档草案。
+7. 质量评审、修复和最终交付。
 
 ### 4.1 分开判断三件事
 1. 输入材料是否足以支持用户当前目标？
@@ -64,9 +76,23 @@ description: Turn requirement documents, research materials, drafts, and explici
 不机械开展竞品分析、用户画像、市场分析或技术选型调研。R2 不由材料数量触发。L0/L1 即使有高风险未知，也可保持短文档，但必须清晰呈现风险和阻断问题。
 
 ### 4.4 最小决策说明
-首次交付简短说明输入类型、级别、模板、调研深度、选择依据和强制升级情况。默认不展示完整评分表；用户要求时再展开。
+每轮仅展示当前阶段所需的决策摘要；默认不展示完整评分表，用户要求审计时再展开。
 
-## 5. 调研与需求建模
+## 5. 三轮人机交互执行协议（需求设计任务默认必须执行）
+
+读取并遵循 `references/three-round-interaction.md`。三轮是贯穿主流程的用户反馈检查点，不是额外叠加的分析流程：
+
+- **第一轮：需求理解与问题识别。** 完成输入识别、初步业务分析、L/R 分级和风险识别后，向用户集中反馈当前理解、问题/缺口/冲突、产生原因、影响、可选决策和推荐建议，等待用户反馈。
+- **第二轮：需求澄清与方案决策。** 吸收第一轮反馈，补充必要调研，更新事实状态，展示尚未解决的问题、关键业务方案及影响对比，收敛范围、流程、规则和需求设计方向，等待用户反馈。
+- **第三轮：需求草案与最终确认。** 形成完整需求文档草案，展示关键决策、未决事项和质量预检结果，请用户确认或提出修改。吸收反馈后修订并执行最终质量门禁，才能交付正式文档。
+
+每轮必须提供有价值的审阅内容和明确反馈入口；没有开放问题时，请用户确认当前理解/决策/草案，不得为了凑轮次编造问题。简单需求每轮可以极简，复杂需求按影响排序集中提问。不得重复询问已确认内容。
+
+三轮不改变 L0–L3、R0–R2、风险升级和模板路由规则。不得因轮数增加文档篇幅或调研范围。
+
+纯评审、能力介绍、格式转换、局部润色不强制执行三轮。用户明确要求跳过某轮或直接出稿时，尊重其指令并记录确认限制，不得声称已完成三轮。
+
+## 6. 调研与需求建模
 
 按需分析：
 - 业务问题、目标、成功结果和范围内/外。
@@ -77,9 +103,9 @@ description: Turn requirement documents, research materials, drafts, and explici
 - 正常流程、分支、异常、失败、取消、重试和恢复。
 - 模块边界、外部依赖、质量属性和验收。
 
-缺少关键业务目标或规则时，优先提出会改变业务含义的问题；非关键缺口先形成草稿并标记 UNKNOWN。用户要求先出稿时，不要用多轮提问阻塞，需显式标记假设和待确认项。
+缺少关键业务目标或规则时，在对应轮次优先提出会改变业务含义的问题；非关键缺口可以标记 UNKNOWN。未经用户授权，不得因为想尽快出稿而跳过三轮协议。
 
-## 6. 模板使用规则
+## 7. 模板使用规则
 
 - 按 L0–L3 选择一个主模板，禁止把四套模板拼接。
 - 只保留有实际内容价值的章节；不适用章节直接删除，不保留空表、“无”或重复内容。
@@ -90,7 +116,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 - 原 `templates/requirements-document-template.md` 仅作兼容模板，不作为默认模板。
 - 需求文档始终保持产品/业务表达。
 
-## 7. AI 产研协作边界
+## 8. AI 产研协作边界
 
 按需提供下游 Agent 理解线索：
 - 前端/交互：入口、操作、展示、交互状态、反馈。
@@ -99,7 +125,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 微小/小型需求不默认增加独立三端拆解章节。不得擅自生成未经来源确认的 API 路径/协议、请求体、数据库 DDL/物理表、类图、部署拓扑、微服务拆分、代码伪实现或技术选型；未知技术细节标为研发待确认。
 
-## 8. 输出格式路由
+## 9. 输出格式路由
 
 读取 `references/output-formats.md`：
 - 默认 Markdown（.md）。
@@ -108,7 +134,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 - 当前内置飞书格式是排版适配，不等于自动创建/写入云文档。只有实际具备连接器、授权和文档权限时才可执行写入。
 - 不因格式变化增加需求章节。
 
-## 9. 质量门禁
+## 10. 质量门禁
 
 读取 `references/quality-review.md`，重点检查：
 - 来源保真、事实状态、冲突和未经支持的推断。
@@ -117,25 +143,30 @@ description: Turn requirement documents, research materials, drafts, and explici
 - 分级是否过高/过低、调研是否过度、模板是否最小充分。
 - 输出格式与双格式一致性。
 - 是否误入技术设计。
+- 是否吸收三轮用户反馈，草案是否经过用户确认；若跳过轮次，是否如实标记限制。
+- 未知项和冲突是否按影响正确判定 PASS / PARTIAL_PASS / BLOCKED。
 
 问题等级：BLOCKER / MAJOR / MINOR / NOTE。建议不能冒充阻断问题。只检查部分材料时不得宣称整体通过。
 
 交付状态：
-- PASS：目标完成，无未解决阻断问题。
-- PARTIAL_PASS：已完成可完成部分，仍有重要待确认项或局部缺口。
-- BLOCKED：关键输入无法读取或核心冲突导致无法可靠完成目标。
+- PASS：用户已确认最终草案，无未解决阻断问题，目标完成。
+- PARTIAL_PASS：可交付部分已确认，仍有不阻断核心使用的待确认项或局部缺口，且已明确标记。
+- BLOCKED：关键输入无法读取或核心目标、关键规则、高风险条件存在未解决冲突，无法可靠完成目标。
 
-## 10. 增量变更与文件安全
+完成三轮不等于质量自动通过；生成草案不等于正式交付。
+
+## 11. 增量变更与文件安全
 
 先读取原文，识别变更来源、目标、边界和影响；保留有效内容、编号和已确认决策；仅更新必要部分。未经用户要求不覆盖、删除或移动原始材料。未实际写入/验证时不得声称已保存/通过。
 
-## 11. 输出风格
+## 12. 输出风格
 
-默认简体中文、专业、准确、简洁。先给决策摘要，再给需求稿。简单需求快速完成；复杂需求才展开。避免重复背景、空章节、无效表格和机械拆解。
+默认简体中文、专业、准确、简洁。每轮先给决策摘要和问题依据，再请求用户反馈；第三轮展示完整需求草案。简单需求快速、轻量；复杂需求才展开。避免重复背景、空章节、无效表格和机械拆解。
 
-## 12. 参考资料
+## 13. 参考资料
 
 按任务需要读取：
+- `references/three-round-interaction.md`：三轮人机交互、决策台账和轮次门禁
 - `references/decision-routing.md`：输入、复杂度、调研深度和模板路由
 - `references/analysis-and-traceability.md`：分析维度与追溯
 - `references/requirement-writing.md`：需求表达与验收
@@ -143,3 +174,4 @@ description: Turn requirement documents, research materials, drafts, and explici
 - `references/output-formats.md`：Markdown/飞书适配
 - `templates/`：L0–L3 模板
 - `tests/decision-routing-cases.md`：分级回归案例
+- `tests/three-round-interaction-cases.md`：三轮交互回归案例
