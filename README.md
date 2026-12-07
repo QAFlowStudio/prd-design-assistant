@@ -94,7 +94,7 @@ L0/L1 也可能需要 R1/R2，但不因此自动写成大型 PRD；高风险内�
 
 用户同时需要两种格式时，先生成一份内容主稿，再做排版适配，确保事实、编号、规则、验收和待确认项一致。
 
-详见 [输出格式规范](references/output-formats.md)。
+详见 [输出格式规范](references/output-formats.md) 和 [页面、模块、字段与权限明确性规范](references/ui-field-and-module-spec.md)。
 
 ## 六、AI 产研融合边界
 
