@@ -78,7 +78,7 @@ REQUIRED_TEXT = {
         "初始状态/开始条件",
         "结束条件",
         "状态流转表",
-        "默认不使用或强制要求 BPMN",
+        "不默认要求 BPMN",
     ],
     "tests/workflow-state-transition-cases.md": [
         "简单直线流程优先文字",
