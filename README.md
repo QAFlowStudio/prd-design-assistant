@@ -1,4 +1,6 @@
-# 需求文档设计助手
+# PRD Design Assistant
+
+**智能 PRD 设计助手**
 
 **一个帮助产品/测试/研发把需求材料转化为“清楚、适量、可实现、可验收”需求文档的 Skill。**
 
@@ -226,8 +228,8 @@ GitHub Actions 当前执行的是 Skill 结构、引用和规则标记等静态�
 
 将仓库完整放入 Codex Skills 目录：
 
-- 项目级：`.agents/skills/requirements-document-design-assistant/`
-- 个人级：`~/.agents/skills/requirements-document-design-assistant/`
+- 项目级：`.agents/skills/prd-design-assistant/`
+- 个人级：`~/.agents/skills/prd-design-assistant/`
 
 保留 `SKILL.md`、`references/`、`templates/` 等目录结构，不要只复制 README 或单个模板文件。
 
