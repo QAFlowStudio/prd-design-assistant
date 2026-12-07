@@ -117,12 +117,12 @@ for rel, markers in REQUIRED_TEXT.items():
 
 # The package must keep a host-neutral Skill identity and document both install locations.
 skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-frontmatter = re.match(r"^---\\s*\\n(.*?)\\n---\\s*\\n", skill_text, re.DOTALL)
+frontmatter = re.match(r"^---\s*\n(.*?)\n---\s*\n", skill_text, re.DOTALL)
 if not frontmatter:
     fail("SKILL.md must start with YAML frontmatter")
-if not re.search(r"^name:\\s*prd-design-assistant\\s*$", frontmatter.group(1), re.MULTILINE):
+if not re.search(r"^name:\s*prd-design-assistant\s*$", frontmatter.group(1), re.MULTILINE):
     fail("SKILL.md name must be prd-design-assistant")
-if not re.search(r"^description:\\s*.+$", frontmatter.group(1), re.MULTILINE):
+if not re.search(r"^description:\s*.+$", frontmatter.group(1), re.MULTILINE):
     fail("SKILL.md must define a non-empty description")
 readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
 for install_path in (
