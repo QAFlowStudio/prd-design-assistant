@@ -105,7 +105,11 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 缺少关键业务目标或规则时，在对应轮次优先提出会改变业务含义的问题；非关键缺口可以标记 UNKNOWN。未经用户授权，不得因为想尽快出稿而跳过三轮协议。
 
-## 7. 模板使用规则
+## 7. 页面、模块、字段与测试点明确性
+
+涉及页面或交互需求时，必须遵循 `references/ui-field-and-module-spec.md`。按实际改动明确页面与模块边界；查询区和列表区分开描述；输入/展示字段写明名称、业务含义、控件类型、必填、长度/精度、取值/字典、默认值和校验；下拉框列出显示名称与业务值；按钮明确角色/权限、可见/禁用行为和点击结果。关联其他需求文档时，除问题链接外，必须读取并将本次涉及的具体改动点摘录到当前需求，标明来源定位，不能只贴链接。测试点必须具备前置条件、操作和明确预期结果；禁止“测试正常”“其他情况”“相关场景”“等”一类宽泛占位描述。只覆盖本次改动，不得发散；未知信息标 UNKNOWN，不得猜测。
+
+## 8. 模板使用规则
 
 - 按 L0–L3 选择一个主模板，禁止把四套模板拼接。
 - 只保留有实际内容价值的章节；不适用章节直接删除，不保留空表、“无”或重复内容。
@@ -116,7 +120,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 - 原 `templates/requirements-document-template.md` 仅作兼容模板，不作为默认模板。
 - 需求文档始终保持产品/业务表达。
 
-## 8. AI 产研协作边界
+## 9. AI 产研协作边界
 
 按需提供下游 Agent 理解线索：
 - 前端/交互：入口、操作、展示、交互状态、反馈。
@@ -125,7 +129,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 微小/小型需求不默认增加独立三端拆解章节。不得擅自生成未经来源确认的 API 路径/协议、请求体、数据库 DDL/物理表、类图、部署拓扑、微服务拆分、代码伪实现或技术选型；未知技术细节标为研发待确认。
 
-## 9. 输出格式路由
+## 10. 输出格式路由
 
 读取 `references/output-formats.md`：
 - 默认 Markdown（.md）。
@@ -134,12 +138,15 @@ description: Turn requirement documents, research materials, drafts, and explici
 - 当前内置飞书格式是排版适配，不等于自动创建/写入云文档。只有实际具备连接器、授权和文档权限时才可执行写入。
 - 不因格式变化增加需求章节。
 
-## 10. 质量门禁
+## 11. 质量门禁
 
 读取 `references/quality-review.md`，执行五维 10 分制内部自检（正确性与来源、业务覆盖、可验证性、一致性与追溯、简洁性与适配），并执行独立的问题等级和交付门禁。评分不得抵消 BLOCKER/MAJOR，不得因章节多、文档长而加分。重点检查：
 - 来源保真、事实状态、冲突和未经支持的推断。
 - 目标、范围、规则、流程、权限、数据、异常和验收（按需）。
 - 术语、编号、需求—规则—验收一致性。
+- 页面/模块边界是否清晰；查询区与列表区是否拆分；字段必填、长度、含义、取值是否明确；下拉字典是否给出显示名与业务值；按钮权限是否明确。
+- 关联文档（问题链接除外）是否已读取并摘录本次改动点；是否只保留本次范围。
+- 测试点是否有前置条件、操作和明确预期；是否残留“等/其他/相关/正常”等宽泛测试描述。
 - 分级是否过高/过低、调研是否过度、模板是否最小充分。
 - 输出格式与双格式一致性。
 - 是否误入技术设计。
@@ -155,21 +162,22 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 完成三轮不等于质量自动通过；生成草案不等于正式交付。
 
-## 11. 增量变更与文件安全
+## 12. 增量变更与文件安全
 
 先读取原文，识别变更来源、目标、边界和影响；保留有效内容、编号和已确认决策；仅更新必要部分。未经用户要求不覆盖、删除或移动原始材料。未实际写入/验证时不得声称已保存/通过。
 
-## 12. 输出风格
+## 13. 输出风格
 
 默认简体中文、专业、准确、简洁。每轮先给决策摘要和问题依据，再请求用户反馈；第三轮展示完整需求草案。简单需求快速、轻量；复杂需求才展开。避免重复背景、空章节、无效表格和机械拆解。
 
-## 13. 参考资料
+## 14. 参考资料
 
 按任务需要读取：
 - `references/three-round-interaction.md`：三轮人机交互、决策台账和轮次门禁
 - `references/decision-routing.md`：输入、复杂度、调研深度和模板路由
 - `references/analysis-and-traceability.md`：分析维度与追溯
 - `references/requirement-writing.md`：需求表达与验收
+- `references/ui-field-and-module-spec.md`：页面模块、字段字典、按钮权限、关联文档范围和测试点明确性
 - `references/quality-review.md`：质量门禁
 - `references/output-formats.md`：Markdown/飞书适配
 - `templates/`：L0–L3 模板
