@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static repository checks for the requirements-document-design-assistant Skill."""
 from pathlib import Path
+import json
 import re
 import sys
 
@@ -14,6 +15,8 @@ REQUIRED_FILES = [
     "references/output-formats.md",
     "tests/decision-routing-cases.md",
     "tests/three-round-interaction-cases.md",
+    "tests/evaluation/benchmark-cases.json",
+    "tests/evaluation/scorecard.md",
     "templates/micro-change.md",
     "templates/small-feature.md",
     "templates/standard-requirement.md",
@@ -47,7 +50,16 @@ REQUIRED_TEXT = {
         "严格三个反馈周期，不追加第四轮",
         "第三次用户反馈后直接修订",
     ],
+    "references/three-round-interaction.md": [
+        "决策价值测试",
+        "Q0 阻断决策",
+        "Q1 重要决策",
+        "Q2 次要细节",
+    ],
     "references/quality-review.md": [
+        "需求文档质量评分（内部自检）",
+        "正确性与来源",
+        "简洁性与适配",
         "PASS",
         "PARTIAL_PASS",
         "BLOCKED",
@@ -92,5 +104,30 @@ for rel, markers in REQUIRED_TEXT.items():
         if marker not in content:
             fail(f"{rel} missing required rule: {marker}")
 
-print(f"PASS: {len(REQUIRED_FILES)} required files, Markdown links, and protocol markers validated.")
+benchmark_path = ROOT / "tests/evaluation/benchmark-cases.json"
+try:
+    benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
+except (json.JSONDecodeError, OSError) as exc:
+    fail(f"invalid benchmark JSON: {exc}")
+
+cases = benchmark.get("cases", [])
+if len(cases) < 8:
+    fail(f"benchmark must contain at least 8 cases; found {len(cases)}")
+case_ids = [case.get("id") for case in cases]
+if len(case_ids) != len(set(case_ids)) or any(not case_id for case_id in case_ids):
+    fail("benchmark case IDs must be present and unique")
+
+for case in cases:
+    expected = case.get("expected", {})
+    for round_key in ("round1", "round2", "round3", "final"):
+        if not isinstance(expected.get(round_key), list) or not expected[round_key]:
+            fail(f"{case.get('id')} missing non-empty expected.{round_key}")
+    if not case.get("input") or not case.get("name"):
+        fail(f"{case.get('id')} missing name or input")
+
+dimensions = benchmark.get("scoring_dimensions", [])
+if len(dimensions) != 5 or sum(item.get("weight", 0) for item in dimensions) != 10:
+    fail("benchmark must define five scoring dimensions with total weight 10")
+
+print(f"PASS: {len(REQUIRED_FILES)} required files, Markdown links, protocol markers, and {len(cases)} benchmark cases validated.")
 print("NOTE: Static validation only; real multi-turn model behavior requires separate dialogue evaluation.")
