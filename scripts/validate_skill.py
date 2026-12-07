@@ -24,6 +24,7 @@ REQUIRED_FILES = [
     "templates/small-feature.md",
     "templates/standard-requirement.md",
     "templates/complex-initiative.md",
+    "templates/requirements-document-template.md",
 ]
 REQUIRED_TEXT = {
     "SKILL.md": [
@@ -127,6 +128,29 @@ for md in ROOT.rglob("*.md"):
 
 if broken:
     fail("broken relative Markdown links:\n  " + "\n  ".join(broken))
+
+# Every PRD template must retain the same three mandatory sections, the fixed
+# scope note under the feature list, and a shallow heading hierarchy.
+TEMPLATE_FILES = [
+    "templates/micro-change.md",
+    "templates/small-feature.md",
+    "templates/standard-requirement.md",
+    "templates/complex-initiative.md",
+    "templates/requirements-document-template.md",
+]
+FEATURE_NOTE = "注：功能清单用于概览本次需求范围，具体需求内容及验收规则以对应功能的详细描述为准。"
+for rel in TEMPLATE_FILES:
+    content = (ROOT / rel).read_text(encoding="utf-8")
+    headings = re.findall(r"^(#{1,6})\\s+(.+)$", content, re.MULTILINE)
+    heading_text = [title for _, title in headings]
+    for required in ("需求背景", "需求目标", "功能清单", "功能详细描述"):
+        if not any(required in title for title in heading_text):
+            fail(f"{rel} missing required section: {required}")
+    if FEATURE_NOTE not in content:
+        fail(f"{rel} missing fixed feature-list note")
+    too_deep = [title for marks, title in headings if len(marks) > 4]
+    if too_deep:
+        fail(f"{rel} exceeds four heading levels: {too_deep[0]}")
 
 for rel, markers in REQUIRED_TEXT.items():
     content = (ROOT / rel).read_text(encoding="utf-8")
