@@ -220,5 +220,37 @@ dimensions = benchmark.get("scoring_dimensions", [])
 if len(dimensions) != 5 or sum(item.get("weight", 0) for item in dimensions) != 10:
     fail("benchmark must define five scoring dimensions with total weight 10")
 
+# Cross-document consistency and adaptive page-location regression checks.
+ui_spec = (ROOT / "references/ui-field-and-module-spec.md").read_text(encoding="utf-8")
+quality_spec = (ROOT / "references/quality-review.md").read_text(encoding="utf-8")
+compat_template = (ROOT / "templates/requirements-document-template.md").read_text(encoding="utf-8")
+location_cases = (ROOT / "tests/page-location-granularity-cases.md").read_text(encoding="utf-8")
+if "涉及字段、按钮、标签页、弹窗或抽屉时，继续定位到对应元素" in ui_spec:
+    fail("UI spec contains the obsolete unconditional element-level location rule")
+for marker in ("定位粒度智能决策", "同一页面内多个字段新增或修改", "最小充分定位深度"):
+    if marker not in ui_spec:
+        fail(f"UI spec missing adaptive location rule: {marker}")
+if "是否按改动范围选择能够唯一识别对象的最小必要层级" not in quality_spec:
+    fail("quality review does not enforce adaptive page-location granularity")
+if "下游理解提示" in compat_template:
+    fail("compatibility template must not contain a standalone downstream-understanding chapter")
+for marker in ("同一页面多个字段", "同一页面多个独立模块", "单个字段独立变更", "多个页面分别改动"):
+    if marker not in location_cases:
+        fail(f"page-location regression cases missing coverage: {marker}")
+
+skill_headings = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+h_general = skill_headings.find("### 6.1 所有模板的统一结构约束")
+h_flow = skill_headings.find("### 6.2 流程与状态流转强制约束")
+if h_general < 0 or h_flow < 0 or h_general > h_flow:
+    fail("SKILL.md section 6 subsections must be ordered 6.1 then 6.2")
+
+complex_template = (ROOT / "templates/complex-initiative.md").read_text(encoding="utf-8")
+top_numbers = [int(n) for n in re.findall(r"^## (\d+)\. ", complex_template, re.MULTILINE)]
+if top_numbers != list(range(1, len(top_numbers) + 1)):
+    fail(f"complex-initiative top-level section numbering is not continuous: {top_numbers}")
+compat_numbers = [int(n) for n in re.findall(r"^## (\d+)\. ", compat_template, re.MULTILINE)]
+if compat_numbers != list(range(1, len(compat_numbers) + 1)):
+    fail(f"compatibility template section numbering is not continuous: {compat_numbers}")
+
 print(f"PASS: {len(REQUIRED_FILES)} required files, Markdown links, protocol markers, and {len(cases)} benchmark cases validated.")
 print("NOTE: Static validation only; real multi-turn model behavior requires separate dialogue evaluation.")
