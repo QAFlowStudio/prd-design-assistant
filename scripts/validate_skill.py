@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static repository checks for the requirements-document-design-assistant Skill."""
+"""Static repository checks for the prd-design-assistant Skill package and host compatibility."""
 from pathlib import Path
 import json
 import re
@@ -114,6 +114,25 @@ for rel, markers in REQUIRED_TEXT.items():
     for marker in markers:
         if marker not in content:
             fail(f"{rel} missing required rule: {marker}")
+
+# The package must keep a host-neutral Skill identity and document both install locations.
+skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+frontmatter = re.match(r"^---\\s*\\n(.*?)\\n---\\s*\\n", skill_text, re.DOTALL)
+if not frontmatter:
+    fail("SKILL.md must start with YAML frontmatter")
+if not re.search(r"^name:\\s*prd-design-assistant\\s*$", frontmatter.group(1), re.MULTILINE):
+    fail("SKILL.md name must be prd-design-assistant")
+if not re.search(r"^description:\\s*.+$", frontmatter.group(1), re.MULTILINE):
+    fail("SKILL.md must define a non-empty description")
+readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+for install_path in (
+    ".agents/skills/prd-design-assistant/",
+    "~/.agents/skills/prd-design-assistant/",
+    ".claude/skills/prd-design-assistant/",
+    "~/.claude/skills/prd-design-assistant/",
+):
+    if install_path not in readme_text:
+        fail(f"README.md missing supported installation path: {install_path}")
 
 benchmark_path = ROOT / "tests/evaluation/benchmark-cases.json"
 try:
