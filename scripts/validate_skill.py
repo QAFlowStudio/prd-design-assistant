@@ -38,7 +38,7 @@ REQUIRED_TEXT = {
         "查询区和列表区分开描述",
         "流程与状态流转强制约束",
         "操作者/角色",
-        "状态流转规范",
+        "流程与状态流转规范",
     ],
     "references/three-round-interaction.md": [
         "第 1 轮 / 共 3 轮",
