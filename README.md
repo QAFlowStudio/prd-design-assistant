@@ -115,6 +115,8 @@ L0/L1 也可能需要 R1/R2，但不因此自动写成大型 PRD；高风险内�
 ├── SKILL.md
 ├── README.md
 ├── CHANGELOG.md
+├── examples/
+│   └── example-requirements.md
 ├── references/
 │   ├── three-round-interaction.md
 │   ├── decision-routing.md
@@ -133,10 +135,9 @@ L0/L1 也可能需要 R1/R2，但不因此自动写成大型 PRD；高风险内�
 │   └── three-round-interaction-cases.md
 ├── scripts/
 │   └── validate_skill.py
-└── .github/workflows/
-    └── validate-skill.yml
-└── examples/
-    └── example-requirements.md
+└── .github/
+    └── workflows/
+        └── validate-skill.yml
 ```
 
 ## 安装与使用
