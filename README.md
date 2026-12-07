@@ -145,6 +145,7 @@ L0/L1 也可能需要 R1/R2，但不会因此自动使用大型模板。材料�
 
 - [分级与模板路由案例](tests/decision-routing-cases.md)
 - [三轮交互案例](tests/three-round-interaction-cases.md)
+- [流程与状态流转案例](tests/workflow-state-transition-cases.md)
 - [结构化评测基准](tests/evaluation/benchmark-cases.json)
 - [评测记录模板](tests/evaluation/scorecard.md)
 
