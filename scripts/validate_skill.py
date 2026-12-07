@@ -13,6 +13,7 @@ REQUIRED_FILES = [
     "references/decision-routing.md",
     "references/quality-review.md",
     "references/output-formats.md",
+    "references/ui-field-and-module-spec.md",
     "tests/decision-routing-cases.md",
     "tests/three-round-interaction-cases.md",
     "tests/evaluation/benchmark-cases.json",
@@ -31,6 +32,8 @@ REQUIRED_TEXT = {
         "不再额外发起第四轮确认",
         "L0–L3",
         "R0–R2",
+        "页面、模块、字段与测试点明确性",
+        "查询区和列表区分开描述",
     ],
     "references/three-round-interaction.md": [
         "第 1 轮 / 共 3 轮",
@@ -55,6 +58,14 @@ REQUIRED_TEXT = {
         "Q0 阻断决策",
         "Q1 重要决策",
         "Q2 次要细节",
+    ],
+    "references/ui-field-and-module-spec.md": [
+        "查询区与列表区必须分别说明",
+        "字段名称",
+        "业务值",
+        "所需角色/权限点",
+        "前置条件/测试数据",
+        "问题链接",
     ],
     "references/quality-review.md": [
         "需求文档质量评分（内部自检）",
