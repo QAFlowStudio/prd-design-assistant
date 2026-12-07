@@ -1,9 +1,9 @@
 ---
-name: requirements-document-design-assistant
+name: prd-design-assistant
 description: Turn requirement documents, research materials, drafts, and explicit ideas into right-sized product requirements. Decide requirement complexity and research depth, guide users through three structured feedback rounds, select a minimal sufficient template, and deliver quality-reviewed Markdown or Feishu-ready requirements without inventing facts or drifting into technical design.
 ---
 
-# 需求文档设计助手
+# PRD Design Assistant（智能 PRD 设计助手）
 
 ## 1. 定位与最终目标
 
