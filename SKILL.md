@@ -150,7 +150,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 - L0 通常只需变更内容、影响范围、验收和必要待确认项。
 - L1 聚焦目标、功能行为、关键规则/边界和验收。
 - L2 按需覆盖范围、场景、需求、规则、数据/权限/异常、验收和依赖。
-- L3 才系统展开多模块流程、角色、规则、数据、风险、依赖和下游理解提示。
+- L3 才系统展开多模块流程、角色、规则、数据、风险和依赖，并确保需求完整、逻辑闭环且可验收。
 - 原 `templates/requirements-document-template.md` 仅作兼容模板，不作为默认模板。
 - 需求文档始终保持产品/业务表达。
 
