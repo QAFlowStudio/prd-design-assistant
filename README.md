@@ -16,7 +16,9 @@
 - 来源与事实管理：区分 CONFIRMED、UNKNOWN、CONFLICT、PROPOSED、OUT_OF_SCOPE。
 - AI 产研协作：提供前端、后端、测试 Agent 所需的业务理解线索。
 - 双格式输出：Markdown 原生稿、飞书文档适配稿。
-- 质量门禁：检查正确性、完整性、一致性、可验证性、用户确认、模板适配和格式一致性。
+- 质量门禁：检查正确性、完整性、一致性、可验证性、用户确认、模板适配和格式一致性；内部使用 10 分制五维质量自检。
+- 提问优先级：Q0 阻断决策、Q1 重要决策、Q2 次要细节，避免低价值追问。
+- 需求追溯：按需建立来源—需求—规则/场景—验收的轻量映射。
 
 ## 一、整体执行架构
 
@@ -103,6 +105,12 @@ L0/L1 也可能需要 R1/R2，但不因此自动写成大型 PRD；高风险内�
 
 ## 七、质量验证
 
+质量自检采用五维 10 分制：正确性与来源、业务覆盖、可验证性、一致性与追溯、简洁性与适配。评分不替代 PASS/PARTIAL_PASS/BLOCKED 门禁，不能用篇幅或章节数量加分。详细标准见 [质量评审规范](references/quality-review.md)。
+
+提问按 Q0/Q1/Q2 分级，只向用户提出会改变需求内容、风险或验收的高价值问题；详见 [三轮交互协议](references/three-round-interaction.md)。
+
+
+
 - [需求分级与调研深度回归案例](tests/decision-routing-cases.md)：验证输入识别、复杂度、调研深度、风险升级和模板路由。
 - [三轮交互回归案例](tests/three-round-interaction-cases.md)：验证轮次目标、问题决策依据、用户反馈吸收、草案确认、未知项和阻断规则。
 
@@ -132,7 +140,10 @@ L0/L1 也可能需要 R1/R2，但不因此自动写成大型 PRD；高风险内�
 │   └── requirements-document-template.md
 ├── tests/
 │   ├── decision-routing-cases.md
-│   └── three-round-interaction-cases.md
+│   ├── three-round-interaction-cases.md
+│   └── evaluation/
+│       ├── benchmark-cases.json
+│       └── scorecard.md
 ├── scripts/
 │   └── validate_skill.py
 └── .github/
