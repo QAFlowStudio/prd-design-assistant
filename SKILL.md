@@ -137,7 +137,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 表达形式按实际复杂度智能选择：简单流程用文字或编号步骤；少量分支用条件列表/决策表；多角色、多状态或多分支用状态流转表，必要时增加角色权限矩阵；只有文字和表格仍难以清楚表达时才补充轻量流程图。默认不使用或强制要求 BPMN、Visio、在线白板等重型绘图工具。无论采用何种形式，关键规则必须有文字说明，图示不得替代规则。
 
-详细字段、表达模板、开始/结束与分支检查、验收映射及问题等级，遵循 `references/workflow-state-transition.md`。未知角色、权限、状态或转换规则标记 UNKNOWN；若影响核心流程或验收，按质量门禁处理，不得臆造。
+详细字段、表达模板、开始/结束与分支检查、验收映射及问题等级，遵循流程与状态流转规范（`references/workflow-state-transition.md`）。未知角色、权限、状态或转换规则标记 UNKNOWN；若影响核心流程或验收，按质量门禁处理，不得臆造。
 
 ## 7. 页面、模块、字段与测试点明确性
 
