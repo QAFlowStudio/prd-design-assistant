@@ -12,7 +12,7 @@
 - **智能决策**：分别判断需求复杂度（L0–L3）和调研深度（R0–R2），避免用材料篇幅代替需求判断。
 - **三轮共创**：通过理解、澄清、草案确认逐步收敛需求；吸收第三轮反馈后直接修订交付。
 - **按需成文**：从内置模板中选择一套主模板，并根据本次范围裁剪，不为填充模板增加无关内容。
-- **细节明确**：按需细化页面、字段、字典、按钮权限、业务规则、关联资料和验收点。
+- **细节明确**：按需细化页面、字段、字典、按钮权限、业务规则、流程角色权限、状态流转和验收点。
 - **多格式交付**：默认输出 Markdown，也支持适合复制到飞书文档的排版稿。
 - **质量门禁**：检查事实来源、需求范围、业务覆盖、可验证性和文档冗余，给出 PASS / PARTIAL_PASS / BLOCKED 结论。
 
@@ -135,6 +135,7 @@ L0/L1 也可能需要 R1/R2，但不会因此自动使用大型模板。材料�
 - [三轮交互协议](references/three-round-interaction.md)
 - [需求分级与调研决策](references/decision-routing.md)
 - [需求分析与追溯](references/analysis-and-traceability.md)
+- [流程与状态流转](references/workflow-state-transition.md)
 - [需求表达与验收](references/requirement-writing.md)
 - [页面、字段与权限](references/ui-field-and-module-spec.md)
 - [质量评审](references/quality-review.md)
