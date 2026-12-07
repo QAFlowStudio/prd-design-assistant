@@ -141,7 +141,7 @@ TEMPLATE_FILES = [
 FEATURE_NOTE = "注：功能清单用于概览本次需求范围，具体需求内容及验收规则以对应功能的详细描述为准。"
 for rel in TEMPLATE_FILES:
     content = (ROOT / rel).read_text(encoding="utf-8")
-    headings = re.findall(r"^(#{1,6})\\s+(.+)$", content, re.MULTILINE)
+    headings = re.findall(r"^(#{1,6})\s+(.+)$", content, re.MULTILINE)
     heading_text = [title for _, title in headings]
     for required in ("需求背景", "需求目标", "功能清单", "功能详细描述"):
         if not any(required in title for title in heading_text):
