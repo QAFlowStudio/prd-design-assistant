@@ -80,7 +80,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 ## 5. 三轮人机交互执行协议（需求设计任务默认必须执行）
 
-读取并遵循 `references/three-round-interaction.md`。三轮是贯穿主流程的用户反馈检查点，不是额外叠加的分析流程：
+读取并遵循 `references/three-round-interaction.md`。每轮提问先执行决策价值测试，按 Q0（阻断）、Q1（重要）、Q2（次要）筛选；第一轮先展示识别到的重要问题与风险，再明确本轮最需要用户决策的事项。三轮是贯穿主流程的用户反馈检查点，不是额外叠加的分析流程：
 
 - **第一轮：需求理解与问题识别。** 完成输入识别、初步业务分析、L/R 分级和风险识别后，向用户集中反馈当前理解、问题/缺口/冲突、产生原因、影响、可选决策和推荐建议，等待用户反馈。
 - **第二轮：需求澄清与方案决策。** 吸收第一轮反馈，补充必要调研，更新事实状态，展示尚未解决的问题、关键业务方案及影响对比，收敛范围、流程、规则和需求设计方向，等待用户反馈。
@@ -136,7 +136,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 ## 10. 质量门禁
 
-读取 `references/quality-review.md`，重点检查：
+读取 `references/quality-review.md`，执行五维 10 分制内部自检（正确性与来源、业务覆盖、可验证性、一致性与追溯、简洁性与适配），并执行独立的问题等级和交付门禁。评分不得抵消 BLOCKER/MAJOR，不得因章节多、文档长而加分。重点检查：
 - 来源保真、事实状态、冲突和未经支持的推断。
 - 目标、范围、规则、流程、权限、数据、异常和验收（按需）。
 - 术语、编号、需求—规则—验收一致性。
@@ -175,3 +175,5 @@ description: Turn requirement documents, research materials, drafts, and explici
 - `templates/`：L0–L3 模板
 - `tests/decision-routing-cases.md`：分级回归案例
 - `tests/three-round-interaction-cases.md`：三轮交互回归案例
+- `tests/evaluation/benchmark-cases.json`：结构化真实对话评测输入与逐轮预期
+- `tests/evaluation/scorecard.md`：真实三轮执行记录和质量评分模板
