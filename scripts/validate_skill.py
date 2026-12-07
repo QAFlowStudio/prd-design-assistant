@@ -39,6 +39,14 @@ REQUIRED_TEXT = {
         "CONFLICT",
         "PROPOSED",
     ],
+    "references/decision-routing.md": [
+        "未知维度记为 U",
+        "不得按区间上限自动升级",
+    ],
+    "tests/three-round-interaction-cases.md": [
+        "严格三个反馈周期，不追加第四轮",
+        "第三次用户反馈后直接修订",
+    ],
     "references/quality-review.md": [
         "PASS",
         "PARTIAL_PASS",
