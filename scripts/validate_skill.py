@@ -124,6 +124,8 @@ for case in cases:
             fail(f"{case.get('id')} missing non-empty expected.{round_key}")
     if not case.get("input") or not case.get("name"):
         fail(f"{case.get('id')} missing name or input")
+    if not isinstance(case.get("user_feedback"), list) or len(case["user_feedback"]) != 3 or any(not item.strip() for item in case["user_feedback"]):
+        fail(f"{case.get('id')} must define exactly three non-empty scripted user feedback messages")
 
 dimensions = benchmark.get("scoring_dimensions", [])
 if len(dimensions) != 5 or sum(item.get("weight", 0) for item in dimensions) != 10:
