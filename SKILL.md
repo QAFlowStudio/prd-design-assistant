@@ -117,6 +117,14 @@ description: Turn requirement documents, research materials, drafts, and explici
 
 缺少关键业务目标或规则时，在对应轮次优先提出会改变业务含义的问题；非关键缺口可以标记 UNKNOWN。未经用户授权，不得因为想尽快出稿而跳过三轮协议。
 
+### 6.1 流程与状态流转强制约束
+
+凡需求涉及审批、订单、任务、工单、申请、支付、库存、发布或其他有生命周期的业务对象，必须识别流程起点、步骤、分支、状态变化和结束条件。每一步按适用情况明确操作者/角色、所需权限、前置条件、操作、处理结果、状态变化和下一步去向；状态流转必须说明源状态、触发动作/条件、目标状态、失败或拒绝时的结果，以及终态/结束条件。不得只列状态名或画箭头而省略角色、权限和转换规则。
+
+表达形式按实际复杂度智能选择：简单流程用文字或编号步骤；少量分支用条件列表/决策表；多角色、多状态或多分支用状态流转表，必要时增加角色权限矩阵；只有文字和表格仍难以清楚表达时才补充轻量流程图。默认不使用或强制要求 BPMN、Visio、在线白板等重型绘图工具。无论采用何种形式，关键规则必须有文字说明，图示不得替代规则。
+
+详细字段、表达模板、开始/结束与分支检查、验收映射及问题等级，遵循 `references/workflow-state-transition.md`。未知角色、权限、状态或转换规则标记 UNKNOWN；若影响核心流程或验收，按质量门禁处理，不得臆造。
+
 ## 7. 页面、模块、字段与测试点明确性
 
 涉及页面或交互需求时，必须遵循 `references/ui-field-and-module-spec.md`。按实际改动明确页面与模块边界；查询区和列表区分开描述；输入/展示字段写明名称、业务含义、控件类型、必填、长度/精度、取值/字典、默认值和校验；下拉框列出显示名称与业务值；按钮明确角色/权限、可见/禁用行为和点击结果。关联其他需求文档时，除问题链接外，必须读取并将本次涉及的具体改动点摘录到当前需求，标明来源定位，不能只贴链接。测试点必须具备前置条件、操作和明确预期结果；禁止“测试正常”“其他情况”“相关场景”“等”一类宽泛占位描述。只覆盖本次改动，不得发散；未知信息标 UNKNOWN，不得猜测。
@@ -188,6 +196,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 - `references/three-round-interaction.md`：三轮人机交互、决策台账和轮次门禁
 - `references/decision-routing.md`：输入、复杂度、调研深度和模板路由
 - `references/analysis-and-traceability.md`：分析维度与追溯
+- `references/workflow-state-transition.md`：流程步骤、角色权限、状态转换、分支与轻量表达规范
 - `references/requirement-writing.md`：需求表达与验收
 - `references/ui-field-and-module-spec.md`：页面模块、字段字典、按钮权限、关联文档范围和测试点明确性
 - `references/quality-review.md`：质量门禁
