@@ -224,14 +224,28 @@ GitHub Actions 当前执行的是 Skill 结构、引用和规则标记等静态�
 - [结构化评测基准](tests/evaluation/benchmark-cases.json)：包含 8 个案例及三次用户反馈的评测输入和逐轮预期。
 - [评测记录模板](tests/evaluation/scorecard.md)：记录模型配置、逐轮表现、质量评分、失败证据和复测结果。
 
-## 10. 安装与使用
+## 10. 跨平台兼容与安装
 
-将仓库完整放入 Codex Skills 目录：
+本项目采用通用的 Agent Skills 目录结构和 `SKILL.md` 入口文件，**同一份 Skill 内容同时面向 Codex 与 Claude Code**。核心需求分析、三轮交互、决策路由、模板和质量门禁规则共用，不维护两套分叉版本。
 
-- 项目级：`.agents/skills/prd-design-assistant/`
-- 个人级：`~/.agents/skills/prd-design-assistant/`
+| 平台 | 项目级安装目录 | 个人级安装目录 |
+|---|---|---|
+| **Codex** | `.agents/skills/prd-design-assistant/` | `~/.agents/skills/prd-design-assistant/` |
+| **Claude Code** | `.claude/skills/prd-design-assistant/` | `~/.claude/skills/prd-design-assistant/` |
 
-保留 `SKILL.md`、`references/`、`templates/` 等目录结构，不要只复制 README 或单个模板文件。
+### 安装步骤
+
+1. 将本仓库完整克隆或复制到对应平台的 Skill 目录。
+2. 确认入口文件位于 `prd-design-assistant/SKILL.md`。
+3. 保留 `references/`、`templates/`、`examples/` 等相对目录，不要只复制 `SKILL.md`。
+4. 在对应工具中重新加载/启动会话，并通过 Skill 名称 `prd-design-assistant` 调用。
+
+### 兼容性边界
+
+- 两个平台共用相同的 `name`、`description` 和 Markdown 指令正文；当前 Frontmatter 仅使用通用的 `name`、`description` 字段。
+- 需求决策、三轮协议和模板逻辑属于提示词与文件规范，不依赖某个平台专属 API。
+- Skill 的文件读取、写入、联网、文档连接器等实际能力仍取决于宿主平台提供的工具、权限和当前会话配置；不能因为安装成功就假定两端工具能力完全相同。
+- 当前仓库的 CI 验证文件结构、引用和规则标记，不等同于已完成 Codex 与 Claude Code 的真实运行时行为测试。
 
 ## 仓库结构
 
