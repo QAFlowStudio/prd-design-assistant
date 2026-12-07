@@ -113,6 +113,8 @@ L0/L1 也可能需要 R1/R2，但不因此自动写成大型 PRD；高风险内�
 
 - [需求分级与调研深度回归案例](tests/decision-routing-cases.md)：验证输入识别、复杂度、调研深度、风险升级和模板路由。
 - [三轮交互回归案例](tests/three-round-interaction-cases.md)：验证轮次目标、问题决策依据、用户反馈吸收、草案确认、未知项和阻断规则。
+- [结构化评测基准](tests/evaluation/benchmark-cases.json)：8 个案例，包含初始输入、三次用户反馈和逐轮预期，可用于真实模型对话复测。
+- [评测记录模板](tests/evaluation/scorecard.md)：记录模型配置、逐轮表现、五维质量分、失败证据和复测结果。
 
 回归分为两层：GitHub Actions 执行静态结构检查（链接、必需协议标记和文档引用）；多轮真实对话案例仍需人工/Agent 执行。静态检查通过不代表真实模型行为通过，质量结论必须基于实际对话记录。
 
