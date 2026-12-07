@@ -17,6 +17,7 @@ REQUIRED_FILES = [
     "references/output-formats.md",
     "references/ui-field-and-module-spec.md",
     "tests/decision-routing-cases.md",
+    "tests/page-location-granularity-cases.md",
     "tests/three-round-interaction-cases.md",
     "tests/evaluation/benchmark-cases.json",
     "tests/evaluation/scorecard.md",
