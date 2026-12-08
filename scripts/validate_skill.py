@@ -11,6 +11,7 @@ REQUIRED_FILES = [
     "README.md",
     "references/three-round-interaction.md",
     "references/decision-routing.md",
+    "references/document-review-and-rewrite.md",
     "references/quality-review.md",
     "references/workflow-state-transition.md",
     "tests/workflow-state-transition-cases.md",
@@ -41,6 +42,14 @@ REQUIRED_TEXT = {
         "流程与状态流转强制约束",
         "操作者/角色",
         "流程与状态流转规范",
+        "现有需求文档评审与修订规范",
+    ],
+    "references/document-review-and-rewrite.md": [
+        "证据化的优点与缺点",
+        "跨章节一致性专项检查",
+        "自动生成、AI 内容和跨系统发布",
+        "异常与恢复",
+        "尚不能作为已确认的实施依据",
     ],
     "references/three-round-interaction.md": [
         "第 1 轮 / 共 3 轮",

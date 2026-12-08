@@ -9,6 +9,7 @@
 ## 核心能力
 
 - **需求识别**：从需求描述、草稿、会议纪要、调研资料等输入中提取目标、范围、角色、流程、规则、数据和风险。
+- **文档评审与修订**：基于正文证据分析现有 PRD 的优点和缺点，检查范围、角色、状态、多系统协作和验收的一致性，并将未决事项保留为待确认。
 - **智能决策**：分别判断需求复杂度（L0–L3）和调研深度（R0–R2），避免用材料篇幅代替需求判断。
 - **三轮共创**：通过理解、澄清、草案确认逐步收敛需求；吸收第三轮反馈后直接修订交付。
 - **按需成文**：从内置模板中选择一套主模板，并根据本次范围裁剪，不为填充模板增加无关内容。
@@ -144,6 +145,7 @@ L0/L1 也可能需要 R1/R2，但不会因此自动使用大型模板。材料�
 - [三轮交互协议](references/three-round-interaction.md)
 - [需求分级与调研决策](references/decision-routing.md)
 - [需求分析与追溯](references/analysis-and-traceability.md)
+- [现有需求文档评审与修订](references/document-review-and-rewrite.md)
 - [流程与状态流转](references/workflow-state-transition.md)
 - [需求表达与验收](references/requirement-writing.md)
 - [页面、字段与权限](references/ui-field-and-module-spec.md)

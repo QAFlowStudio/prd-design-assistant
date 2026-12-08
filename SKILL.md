@@ -35,6 +35,8 @@ description: Turn requirement documents, research materials, drafts, and explici
 - **口头/一句话需求**：只要用户表达了需求设计、需求梳理或形成需求文档的意图，即可从现有描述进入需求澄清；不要求用户必须说出“从零梳理”。不得伪称已评审现有文档。
 - **需求变更**：读取原文并对比变更，只更新受影响范围。
 
+评审已有需求文档时，优点和缺点都要给出正文证据与业务影响；优点用于识别应保留的规则和结构，缺点用于形成修订和待确认项。用户同时要求重写时，先按 [现有需求文档评审与修订规范](references/document-review-and-rewrite.md) 形成事实基线和问题清单，再输出修订稿；不得为“改写”而丢弃已清楚且有效的要求，也不得把未决冲突擅自改成确定规则。
+
 文件名、链接标题、摘要或经验猜测不能替代正文读取。指定材料无法读取时，不得臆造其内容；其他已读取材料足以推进时，可继续并标注限制。
 
 纯评审、能力介绍、格式转换和局部润色等非需求设计任务，不强制启动三轮协议。用户明确要求跳过交互、直接出稿时，可以按其授权简化，并如实标记未执行的确认环节。
@@ -225,6 +227,7 @@ description: Turn requirement documents, research materials, drafts, and explici
 - `references/three-round-interaction.md`：三轮人机交互、决策台账和轮次门禁
 - `references/decision-routing.md`：输入、复杂度、调研深度和模板路由
 - `references/analysis-and-traceability.md`：分析维度与追溯
+- `references/document-review-and-rewrite.md`：现有需求文档的优缺点评审、跨章节一致性检查和证据化修订
 - `references/workflow-state-transition.md`：流程步骤、角色权限、状态转换、分支与轻量表达规范
 - `references/requirement-writing.md`：需求表达与验收
 - `references/ui-field-and-module-spec.md`：页面模块、字段字典、按钮权限、关联文档范围和测试点明确性
